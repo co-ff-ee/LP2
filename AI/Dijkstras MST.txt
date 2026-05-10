@@ -1,0 +1,74 @@
+graph = {
+    'A': {'B': 1, 'C': 4},
+    'B': {'A': 1, 'C': 2, 'D': 5},
+    'C': {'A': 4, 'B': 2, 'D': 1},
+    'D': {'B': 5, 'C': 1}
+}
+
+visited = {}
+unvisited = list(graph.keys())
+
+infinity = 9999999
+
+for node in unvisited:
+    visited[node] = infinity
+
+visited['A'] = 0
+
+while unvisited:
+
+    min_node = None
+
+    for node in unvisited:
+        if min_node is None:
+            min_node = node
+        elif visited[node] < visited[min_node]:
+            min_node = node
+
+    for neighbor, weight in graph[min_node].items():
+        if visited[min_node] + weight < visited[neighbor]:
+            visited[neighbor] = visited[min_node] + weight
+
+    unvisited.remove(min_node)
+
+print(visited)
+
+
+
+
+
+
+
+
+4. DIJKSTRA'S ALGORITHM (Shortest Path)
+------------------------------------------------------------
+- DEFINITION: A single-source shortest path algorithm used 
+  to find the shortest distance from a source node to all 
+  other nodes in a weighted graph (with non-negative weights).
+- GREEDY STRATEGY: It maintains a set of "visited" nodes. 
+  In each step, it greedily chooses the "unvisited" node that 
+  has the smallest tentative distance from the source.
+- WORKING LOGIC:
+  1. Set the distance of the source node to 0 and all 
+     other nodes to Infinity.
+  2. Pick the unvisited node with the smallest distance.
+  3. For the current node, consider all its unvisited 
+     neighbors and calculate their tentative distances 
+     through the current node.
+  4. If the new distance is smaller than the old distance, 
+     update it (this is called "Relaxation").
+  5. Mark the current node as visited.
+  6. Repeat until all nodes are marked visited.
+
+============================================================
+VIVA COMPARISON: PRIM'S VS. KRUSKAL'S VS. DIJKSTRA'S
+============================================================
+- PRIM'S vs KRUSKAL'S: Prim's grows a single tree from a 
+  root, while Kruskal's can have multiple "forests" (small 
+  trees) that eventually merge into one.
+- PRIM'S vs DIJKSTRA'S: Prim's goal is to connect all nodes 
+  with minimum total weight. Dijkstra's goal is to find the 
+  shortest distance from ONE specific start point to others.
+- COMMON LINK: All three use a Priority Queue (or a Min-Value 
+  search) to make the locally optimal choice at each step.
+============================================================

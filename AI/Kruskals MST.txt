@@ -1,0 +1,101 @@
+class Graph:
+
+    def __init__(self, vertices):
+        self.V = vertices
+        self.graph = []
+
+    def add_edge(self, u, v, w):
+        self.graph.append([u, v, w])
+
+    def find(self, parent, i):
+        if parent[i] == i:
+            return i
+        return self.find(parent, parent[i])
+
+    def union(self, parent, rank, x, y):
+        xroot = self.find(parent, x)
+        yroot = self.find(parent, y)
+
+        if rank[xroot] < rank[yroot]:
+            parent[xroot] = yroot
+        elif rank[xroot] > rank[yroot]:
+            parent[yroot] = xroot
+        else:
+            parent[yroot] = xroot
+            rank[xroot] += 1
+
+    def kruskal(self):
+
+        result = []
+
+        i = 0
+        e = 0
+
+        self.graph = sorted(self.graph, key=lambda item: item[2])
+
+        parent = []
+        rank = []
+
+        for node in range(self.V):
+            parent.append(node)
+            rank.append(0)
+
+        while e < self.V - 1:
+
+            u, v, w = self.graph[i]
+            i += 1
+
+            x = self.find(parent, u)
+            y = self.find(parent, v)
+
+            if x != y:
+                e += 1
+                result.append([u, v, w])
+                self.union(parent, rank, x, y)
+
+        for u, v, weight in result:
+            print(u, "-", v, "=", weight)
+
+g = Graph(4)
+
+g.add_edge(0, 1, 10)
+g.add_edge(0, 2, 6)
+g.add_edge(0, 3, 5)
+g.add_edge(1, 3, 15)
+g.add_edge(2, 3, 4)
+
+g.kruskal()
+
+
+
+
+3. KRUSKAL'S ALGORITHM (Minimum Spanning Tree)
+------------------------------------------------------------
+- DEFINITION: An algorithm to find the MST by focusing on 
+  sorting all edges in the graph.
+- GREEDY STRATEGY: It greedily selects the edges with the 
+  lowest weights from the entire graph, regardless of which 
+  vertices they connect, as long as they do not form a cycle.
+- WORKING LOGIC:
+  1. Sort all the edges of the graph in non-decreasing 
+     order of their weights.
+  2. Pick the smallest edge. Check if it forms a cycle 
+     with the spanning tree formed so far.
+  3. If a cycle is not formed, include this edge in the MST. 
+  4. If a cycle is formed, discard it.
+  5. Repeat until there are (V-1) edges in the spanning tree.
+- DATA STRUCTURE: Usually uses 'Union-Find' (Disjoint Set) 
+  to detect cycles efficiently.
+
+============================================================
+VIVA COMPARISON: PRIM'S VS. KRUSKAL'S VS. DIJKSTRA'S
+============================================================
+- PRIM'S vs KRUSKAL'S: Prim's grows a single tree from a 
+  root, while Kruskal's can have multiple "forests" (small 
+  trees) that eventually merge into one.
+- PRIM'S vs DIJKSTRA'S: Prim's goal is to connect all nodes 
+  with minimum total weight. Dijkstra's goal is to find the 
+  shortest distance from ONE specific start point to others.
+- COMMON LINK: All three use a Priority Queue (or a Min-Value 
+  search) to make the locally optimal choice at each step.
+============================================================

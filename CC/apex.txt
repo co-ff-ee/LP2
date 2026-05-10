@@ -1,0 +1,82 @@
+===========================================================
+APEX CLASS: MATHEMATICAL OPERATIONS & TABLES
+===========================================================
+
+
+public class CalculatorApp {
+    
+    // Combined Method for Add, Sub, Multi, Div (Problem 2-6)
+    public void calculate(Integer a, Integer b) {
+        System.debug('--- Basic Arithmetic ---');
+        System.debug('Addition: ' + (a + b));
+        System.debug('Subtraction: ' + (a - b));
+        System.debug('Multiplication: ' + (a * b));
+        
+        if(b != 0) {
+            System.debug('Division: ' + (Decimal.valueOf(a) / b));
+        } else {
+            System.debug('Division: Cannot divide by zero');
+        }
+    }
+
+    // Method to display Tables (Problem 7 & 8)
+    public void displayTable(Integer num) {
+        System.debug('--- Table of ' + num + ' ---');
+        for(Integer i = 1; i <= 10; i++) {
+            System.debug(num + ' x ' + i + ' = ' + (num * i));
+        }
+    }
+
+    // Method to Print Welcome Message (Problem 9)
+    public void printWelcome() {
+        System.debug('Welcome to Apex Programming Language of Salesforce Platform');
+    }
+}
+
+
+
+
+
+
+===========================================================
+ANONYMOUS WINDOW CODES (To Execute the Class)
+===========================================================
+
+/* Copy and paste these into the Execute Anonymous Window */
+
+// 1. Initialize the Class
+CalculatorApp obj = new CalculatorApp();
+
+// 2. Perform Calculations (Add, Sub, Multi, Div)
+obj.calculate(20, 10);
+
+// 3. Display Table of 5
+obj.displayTable(5);
+
+// 4. Display Table of 10
+obj.displayTable(10);
+
+// 5. Print Welcome Message
+obj.printWelcome();
+
+===========================================================
+THEORY FOR THE EXAMINER (VIVA)
+===========================================================
+
+1. WHAT IS A CLASS?
+   - A blueprint or template that contains data (variables) and behavior (methods).
+
+2. WHAT IS AN OBJECT?
+   - An instance of a class. We use 'new' to create an object (e.g., obj).
+
+3. ACCESS MODIFIERS:
+   - 'public' means the class/method is accessible within the organization.
+
+4. PARAMETERS:
+   - We pass 'Integer a' and 'Integer b' to make the function dynamic so it 
+     can work with any numbers, not just fixed ones.
+
+5. WHY USE Decimal.valueOf()?
+   - In Apex, dividing two Integers results in an Integer. Converting to 
+     Decimal ensures we get the exact value (e.g., 10/3 = 3.33 instead of 3).
+===========================================================

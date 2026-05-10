@@ -1,0 +1,118 @@
+=========================================
+PART 3: SALESFORCE & CLOUD COMPUTING THEORY
+=========================================
+
+1. HOW IS SALESFORCE RELATED TO CLOUD COMPUTING?
+Salesforce is a "Cloud-Native" platform, meaning it was built entirely in 
+the cloud. It represents the three main pillars of Cloud Computing:
+
+   - SaaS (Software as a Service): Salesforce provides ready-made CRM 
+     software (Sales, Service, Marketing) that users access via a browser.
+   - PaaS (Platform as a Service): Through the "Lightning Platform," it 
+     provides the tools (Object Manager, App Builder) for developers to 
+     build and host their own custom applications.
+   - IaaS (Infrastructure as a Service): While users don't see it, 
+     Salesforce manages the underlying servers, storage, and networking 
+     infrastructure.
+
+2. CORE CLOUD CONCEPTS IN SALESFORCE:
+
+   A. MULTI-TENANCY: 
+      - Like an apartment building: Many "tenants" (companies) share the 
+        same building (infrastructure/code), but each has their own 
+        private, secure space (data).
+   
+   B. THE "TRUST" MODEL:
+      - Security is the #1 priority. Salesforce uses metadata-driven 
+        architecture to ensure one customer can NEVER see another 
+        customer's data, even though they share the same server.
+
+   C. AUTOMATIC UPGRADES:
+      - Because it is Cloud-based, Salesforce provides 3 major updates 
+        a year (Spring, Summer, Winter). Users don't have to install 
+        anything; the cloud updates automatically.
+
+   D. SCALABILITY & ELASTICITY:
+      - A small startup or a massive global company can use the same 
+        platform. It grows (scales) as the business needs more data or users.
+
+3. WHY DO WE CALL LIGHTNING A "LOW-CODE" PLATFORM?
+It allows for "Declarative Development" (Point-and-Click). You can build 
+entire databases, security rules, and user interfaces without writing a 
+single line of code, which is a major advantage of modern Cloud Platforms.
+=========================================
+
+
+=========================================
+PART 1: SALESFORCE APP STEP-BY-STEP GUIDE
+=========================================
+
+1. CREATE CUSTOM OBJECT
+- Setup -> Object Manager -> Create -> Custom Object.
+- Label: Project Task | Plural Label: Project Tasks.
+- Record Name: Task Name (keep as Text).
+- IMPORTANT: Check "Launch New Custom Tab Wizard" before saving.
+- Click "Save".
+
+2. CREATE CUSTOM TAB (The Icon)
+- Tab Style: Click the magnifying glass and pick any icon (e.g., Clipboard).
+- Click "Next", "Next", and "Save".
+- (Note: If asked, check "Append tab to users' existing personal customizations").
+
+3. ADD CUSTOM FIELDS
+- Go to "Fields & Relationships" inside your Project Task object.
+- Click "New" for each field:
+
+   A. DUE DATE:
+      - Type: Date | Label: Due Date | Click Next, Next, Save.
+
+   B. PRIORITY:
+      - Type: Picklist | Label: Priority.
+      - Select "Enter values, with each value separated by a new line".
+      - Enter: High [Enter] Medium [Enter] Low (No commas).
+      - Click Next, Next, Save.
+
+   C. STATUS:
+      - Type: Picklist | Label: Status.
+      - Enter: Not Started [Enter] In Progress [Enter] Completed.
+      - Click Next, Next, Save.
+
+4. CREATE THE LIGHTNING APP
+- Search "App Manager" in Setup Quick Find.
+- Click "New Lightning App".
+- Name: Task Manager App.
+- Navigation Items: Find "Project Tasks" and move it to the right.
+- User Profiles: Find "System Administrator" and move it to the right.
+- Click "Save & Finish".
+
+5. TEST THE APP
+- Click the 9-dot App Launcher (top left).
+- Search for "Task Manager App".
+- Click "Project Tasks" tab -> Click "New" -> Fill data -> Click "Save".
+
+
+=========================================
+PART 2: SALESFORCE THEORY FOR EXAMINER
+=========================================
+
+WHAT IS SALESFORCE LIGHTNING?
+It is a modern, component-based framework used to build responsive applications for desktop and mobile without writing complex code.
+
+SaaS vs PaaS:
+- SaaS (Software as a Service): Salesforce provides ready-to-use software like CRM.
+- PaaS (Platform as a Service): The Lightning Platform allows us to build CUSTOM apps (like this Task Tracker).
+
+KEY TERMS:
+1. Custom Object: A database table that stores our specific data (Project Tasks).
+2. Fields: The columns in our table (Status, Priority, Due Date).
+3. Picklist: A drop-down menu that ensures "Data Integrity" by forcing users to pick specific options.
+4. Multi-tenancy: A cloud concept where many customers share the same infrastructure but their data is kept private and secure.
+
+ADVANTAGES OF THIS APP:
+- Low-Code: Built using point-and-click tools, saving development time.
+- Data Consistency: Using Picklists prevents spelling errors and makes reporting easier.
+- Mobile Ready: Because it is built on Lightning, it works on the Salesforce Mobile App automatically.
+
+VIVA TIP: 
+If the examiner asks how to make it better, say: "We could add Validation Rules to ensure the Due Date is not in the past, or use Flows to send email alerts when a task is marked 'Completed'."
+=========================================

@@ -1,0 +1,39 @@
+arr = [64, 25, 12, 22, 11]
+
+n = len(arr)
+
+for i in range(n):
+    min_index = i
+
+    for j in range(i+1, n):
+        if arr[j] < arr[min_index]:
+            min_index = j
+
+    arr[i], arr[min_index] = arr[min_index], arr[i]
+
+print(arr)
+
+
+============================================================
+DETAILED THEORY: GREEDY SEARCH ALGORITHMS
+============================================================
+
+1. SELECTION SORT
+------------------------------------------------------------
+- DEFINITION: A simple comparison-based sorting algorithm that 
+  divides the input list into two parts: a sorted sublist and 
+  an unsorted sublist.
+- GREEDY STRATEGY: In every iteration, the algorithm makes a 
+  "greedy" choice by searching for the absolute smallest 
+  (minimum) element in the unsorted sublist.
+- WORKING LOGIC:
+  1. Start with the first element as the "minimum index".
+  2. Compare this minimum to every other element in the 
+     unsorted part.
+  3. If a smaller element is found, update the "minimum index".
+  4. After scanning the unsorted part, swap the found minimum 
+     with the first element of the unsorted part.
+  5. Repeat until the boundary of the sorted part covers 
+     the whole list.
+- COMPLEXITY: Time O(n^2) for all cases; Space O(1).
+

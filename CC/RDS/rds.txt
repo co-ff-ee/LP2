@@ -1,0 +1,61 @@
+=========================================
+PART 1: RDS PRACTICAL STEP-BY-STEP GUIDE
+=========================================
+
+1. CREATING THE DATABASE
+- Service: Search for "RDS" in the AWS Console.
+- Click: "Create database".
+- Method: Select "Standard create" (Best for showing settings).
+- Engine: Select "MySQL".
+- Template: Select "Free Tier" (Very important to avoid costs).
+
+2. SETTINGS & CREDENTIALS
+- DB Instance Identifier: Give it a name (e.g., my-exam-db).
+- Master Username: admin
+- Master Password: Create one (e.g., ExamPassword123) and remember it.
+
+3. CONNECTIVITY (THE MOST IMPORTANT PART)
+- Public Access: Select "YES" (Needed to connect from outside AWS).
+- VPC Security Group: Select "Create new".
+- New Security Group Name: exam-db-sg
+- Database Port: 3306 (Default for MySQL).
+
+4. FINALIZING
+- Click: "Create database".
+- Wait: It takes about 5-10 minutes to move from "Creating" to "Available".
+- Find Endpoint: Click on the DB name and copy the "Endpoint" string.
+
+5. VERIFICATION (HOW TO PROVE IT WORKS)
+- Note: You cannot open the Endpoint in a browser. 
+- To prove success, show the examiner that:
+  * Status is "Available".
+  * Security Group allows Inbound traffic on Port 3306.
+  * Endpoint is generated.
+
+
+=========================================
+PART 2: RDS THEORY FOR THE EXAMINER
+=========================================
+
+WHAT IS AMAZON RDS?
+RDS stands for "Relational Database Service". It is a managed service that makes it easy to set up, operate, and scale a database in the cloud.
+
+WHY USE RDS INSTEAD OF INSTALLING IT ON EC2?
+- Automation: AWS handles time-consuming tasks like hardware provisioning, software patching, and backups.
+- Managed Service: It reduces "Operational Overhead" (less work for the admin).
+
+KEY FEATURES:
+1. Multi-AZ Deployment: Creates a standby copy in another data center for high availability (Failover).
+2. Read Replicas: Creates extra copies of the database to handle heavy "read" traffic.
+3. Automated Backups: AWS takes daily snapshots so you can restore data to any point in time.
+
+SUPPORTED ENGINES:
+MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, and Amazon Aurora.
+
+COMMON TROUBLESHOOTING:
+- Problem: Cannot connect to the database.
+- Solution: Ensure "Public Access" is Enabled and the "Security Group" allows traffic on Port 3306.
+
+IMPORTANT NOTE:
+The RDS Endpoint is for application code (PHP, Python) or DB tools (MySQL Workbench). Opening it in a browser will always result in a "Timed Out" error because browsers use Port 80, not 3306.
+=========================================

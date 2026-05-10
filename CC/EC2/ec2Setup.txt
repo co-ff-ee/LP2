@@ -1,0 +1,102 @@
+=========================================
+PART 1: STEP-BY-STEP PRACTICAL GUIDE
+=========================================
+
+go to aws console and login 
+
+
+1. LAUNCHING THE INSTANCE
+- Service: Go to EC2 Dashboard -> Launch Instance.
+- Name: Exam-Web-Server
+- OS (AMI): Amazon Linux 2023 (Free Tier).
+- Instance Type: t2.micro.
+- Key Pair: Select existing or "Proceed without".
+- Network Settings:
+    * Auto-assign Public IP: ENABLED.
+    * Security Group Rules:
+        - SSH (Port 22) -> Source: Anywhere (0.0.0.0/0)
+        - HTTP (Port 80) -> Source: Anywhere (0.0.0.0/0)
+
+2. USER DATA (AUTOMATION)
+- Location: Advanced Details -> User Data box.
+- Script (Paste exactly as below):
+
+#!/bin/bash
+yum update -y
+yum install -y httpd
+systemctl start httpd
+systemctl enable httpd
+echo "<h1>EC2 Server Active</h1>" > /var/www/html/index.html
+
+- CRITICAL: Leave "Input is already base64-encoded" UNCHECKED.
+
+3. UPDATING THE APPLICATION
+- Click "Connect" -> "EC2 Instance Connect".
+- Type: sudo nano /var/www/html/index.html
+- Delete existing text, paste your HTML code.
+- Save: Press Ctrl+O, then Enter.
+- Exit: Press Ctrl+X.
+- View: Enter Public IP in browser (use http://).
+-------------------------------------------------------------------------------------------
+
+HTML  ctrl+o____enter___ctrl+x    
+
+-----------------------------------------------------------------------------
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Exam Project</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f0f4f8; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); display: inline-block; }
+        h1 { color: #2d3748; }
+        button { background: #4299e1; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        #message { margin-top: 20px; font-weight: bold; color: #38a169; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome to My EC2 App</h1>
+        <p>This application is running on an AWS Cloud Server.</p>
+        <button onclick="revealMessage()">Click for a Message</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            document.getElementById('message').innerText = "Congratulations! You successfully deployed your first app! 🎉";
+        }
+    </script>
+</body>
+</html>
+
+
+
+=========================================
+PART 2: THEORY FOR THE EXAMINER
+=========================================
+
+WHAT IS AMAZON EC2?
+Elastic Compute Cloud. It is a virtual server in the cloud rented from Amazon.
+
+WHY USE IT?
+Instead of buying physical hardware, you can rent a server in seconds and pay only for what you use.
+
+KEY FEATURES:
+1. Elasticity: Increase or decrease power (RAM/CPU) instantly.
+2. Pay-as-you-go: You only pay for the minutes it runs.
+3. Global: Launch servers anywhere in the world.
+
+ADVANTAGES: No hardware maintenance, high security, fast deployment.
+DISADVANTAGES: Can be complex to set up; costs money if left running.
+
+IMPORTANT TERMS:
+- AMI: The template/OS for the server.
+- Security Group: A virtual firewall for the instance.
+- User Data: A script that runs at first boot to automate setup.
+- Public IP: The internet address used to reach the server.
+
+
+Practical Application (What you built)"I used EC2 to host a Static Web Application. I configured a Security Group to allow web traffic on Port 80 and used a User Data script to automate the installation of the Apache Web Server (httpd)."
